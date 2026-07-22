@@ -1,0 +1,14 @@
+[project]
+name = "jsondiff-structural"
+version = "0.1.0"
+description = "Structural differ for JSON documents"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Tobias Bauer" }]
+license = { text = "MIT" }
+
+[project.scripts]
+jsondiff = "jsondiff.cli:main"
+
+[tool.setuptools]
+packages = ["jsondiff"]
