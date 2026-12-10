@@ -48,6 +48,18 @@ class DiffArrayTest(unittest.TestCase):
         changes = diff([1], [1, 2, 3])
         self.assertEqual([change.kind for change in changes], ["added", "added"])
 
+    def test_ignore_keys_inside_array_items(self):
+        left = [{"ts": 1, "v": 1}, {"ts": 2, "v": 2}]
+        right = [{"ts": 5, "v": 1}, {"ts": 6, "v": 2}]
+        self.assertEqual(diff(left, right, ["ts"]), [])
+
+    def test_ignored_key_does_not_hide_value_change(self):
+        left = [{"ts": 1, "v": 1}]
+        right = [{"ts": 5, "v": 2}]
+        changes = diff(left, right, ["ts"])
+        self.assertEqual(len(changes), 1)
+        self.assertEqual(changes[0].path, "$[0].v")
+
 
 class HelperTest(unittest.TestCase):
     def test_render_path_quotes_odd_keys(self):
